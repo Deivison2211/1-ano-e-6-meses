@@ -1,0 +1,238 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body-wrap {
+    display: block;
+    min-height: 100vh;
+    background: transparent;
+    padding: 2rem 1rem 3rem;
+  }
+
+  .page {
+    max-width: 620px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .envelope-flap {
+    width: 100%;
+    height: 48px;
+    background: linear-gradient(135deg, #c8a97e 0%, #e8d5b0 50%, #c8a97e 100%);
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    border-radius: 2px 2px 0 0;
+    opacity: 0.7;
+  }
+
+  .letter {
+    background: #fdf8f0;
+    border: 1px solid #e0c99a;
+    border-radius: 2px;
+    padding: 3rem 3.5rem 2.5rem;
+    position: relative;
+    box-shadow: 0 8px 40px rgba(150,100,50,0.10), 0 2px 8px rgba(150,100,50,0.08);
+    overflow: hidden;
+  }
+
+  .letter::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 31px,
+        rgba(196,168,120,0.15) 31px,
+        rgba(196,168,120,0.15) 32px
+      );
+    pointer-events: none;
+  }
+
+  .letter::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 72px;
+    width: 1px; height: 100%;
+    background: rgba(196,140,140,0.18);
+    pointer-events: none;
+  }
+
+  .corner-ornament {
+    position: absolute;
+    color: #c8a060;
+    font-size: 22px;
+    opacity: 0.35;
+    line-height: 1;
+  }
+  .corner-ornament.tl { top: 14px; left: 18px; }
+  .corner-ornament.tr { top: 14px; right: 18px; }
+  .corner-ornament.bl { bottom: 14px; left: 18px; }
+  .corner-ornament.br { bottom: 14px; right: 18px; }
+
+  .date-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: #a08060;
+    text-align: right;
+    margin-bottom: 2rem;
+    letter-spacing: 0.04em;
+  }
+
+  .salutation {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #6b3f2a;
+    margin-bottom: 1.6rem;
+  }
+
+  .body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 2.1;
+    color: #3a2a1e;
+    margin-bottom: 1.4rem;
+  }
+
+  .body p {
+    margin-bottom: 1.1rem;
+    text-indent: 1.4em;
+  }
+
+  .body p:first-child {
+    text-indent: 0;
+  }
+
+  .highlight {
+    font-style: italic;
+    color: #8b3a2a;
+  }
+
+  .closing {
+    margin-top: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: #5a3820;
+    line-height: 1.9;
+  }
+
+  .signature {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-style: italic;
+    color: #6b3f2a;
+    margin-top: 0.6rem;
+    display: block;
+  }
+
+  .divider {
+    text-align: center;
+    color: #c8a060;
+    font-size: 18px;
+    margin: 1.6rem 0;
+    letter-spacing: 10px;
+    opacity: 0.55;
+  }
+
+  .postscript {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: #9a7050;
+    margin-top: 1.6rem;
+    border-top: 1px solid #e0c99a;
+    padding-top: 1rem;
+    line-height: 1.8;
+  }
+
+  .envelope-bottom {
+    width: 100%;
+    height: 22px;
+    background: linear-gradient(135deg, #c8a97e 0%, #e8d5b0 50%, #c8a97e 100%);
+    border-radius: 0 0 4px 4px;
+    opacity: 0.5;
+  }
+
+  .hearts-float {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .h {
+    position: absolute;
+    color: #c8a060;
+    font-size: 11px;
+    opacity: 0;
+    animation: floatHeart 6s ease-in infinite;
+  }
+
+  @keyframes floatHeart {
+    0%   { opacity: 0; transform: translateY(0) scale(0.8); }
+    20%  { opacity: 0.25; }
+    80%  { opacity: 0.1; }
+    100% { opacity: 0; transform: translateY(-120px) scale(1.2); }
+  }
+</style>
+
+<div style="max-width:620px;margin:0 auto;padding:2rem 0.5rem 3rem;">
+  <div class="envelope-flap"></div>
+
+  <div class="letter" id="letter">
+    <div class="hearts-float" id="hearts"></div>
+
+    <span class="corner-ornament tl">✦</span>
+    <span class="corner-ornament tr">✦</span>
+    <span class="corner-ornament bl">✦</span>
+    <span class="corner-ornament br">✦</span>
+
+    <div class="date-line">Junho de 2026</div>
+
+    <div class="salutation">Minha querida Nicole,</div>
+
+    <div class="body">
+      <p>Eu lembro de cada momento que passamos juntos</p>
+      <p>Você se tornou a minha pessoa favorita de uma tal maneira que eu não entendo, e desejo que voccê sempre esteja comigo mesmo eu tendo o meu jeito chato.</p>
+      <p>ainda me lembro dos dias que a gente conversava fingindo que não gostavamos um do outro, mas ai aconteceu que a gente se aproximou e tive que admitir que eu tava gostando de você, e descobri que você tambem sentia a mesma coisa, mas acho que as pessoas que viam de fora já sabiam que tinha um clima entre a gente.</p>
+
+      <div class="divider">✦ ✦ ✦</div>
+
+      <p> <span class="highlight">Eu ainda sonho com a nossa familia que a gente tanto espera, aquela casa com um belo quintal, dois filhos e alguns animais que vão fazer muita bagunça, e que você tambem sonha</span></p>
+      <p>Que este seja o primeiro de muitos aniversários que celebramos juntos — e que cada um seja mais bonito do que o anterior.</p>
+    </div>
+
+    <div class="closing">
+      Com todo o meu amor,<br>
+      <span class="signature">Deivison</span>
+    </div>
+
+    <div class="postscript">
+      P.S. — Já disse que és a melhor coisa que me aconteceu? Pois é. E direi sempre que for preciso. ♡
+    </div>
+  </div>
+
+  <div class="envelope-bottom"></div>
+</div>
+
+<script>
+  const heartsContainer = document.getElementById('hearts');
+  const positions = [8,18,30,45,60,72,85,92];
+  const delays = [0,1.5,3,0.8,2.2,4,1.1,2.8];
+
+  positions.forEach((left, i) => {
+    const h = document.createElement('div');
+    h.className = 'h';
+    h.textContent = '♡';
+    h.style.left = left + '%';
+    h.style.bottom = '10px';
+    h.style.animationDelay = delays[i] + 's';
+    h.style.animationDuration = (5 + Math.random()*3).toFixed(1) + 's';
+    heartsContainer.appendChild(h);
+  });
+</script>
